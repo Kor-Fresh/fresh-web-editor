@@ -37,26 +37,6 @@ npm run dev
 
 组件支持 React 18、React 19，以及 Vue 3.3 及以上的 3.x 版本。
 
-### 从本地安装包安装
-
-1. 在编辑器仓库根目录打包。
-
-```sh
-npm pack
-```
-
-2. 将生成的 `fresh-web-editor-0.1.0.tgz` 复制到应用的 `package.json` 所在目录，在该目录中执行安装命令。
-
-```sh
-npm install ./fresh-web-editor-0.1.0.tgz
-```
-
-### 从 GitHub 或 npm 安装
-
-要安装 GitHub 默认分支的版本，请在应用目录中运行 `npm install git+https://github.com/Kor-Fresh/fresh-web-editor.git`。从源码安装时，`prepare` 脚本会构建编辑器界面和样式。
-
-发布到 npm 后，可使用包名安装。
-
 ```sh
 npm install fresh-web-editor
 ```

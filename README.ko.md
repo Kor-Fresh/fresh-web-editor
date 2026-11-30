@@ -37,29 +37,9 @@ npm run dev
 
 기존 React 18·19 또는 Vue 3.3 이상(3.x) 프로젝트에 설치합니다.
 
-### 로컬 패키지로 설치
-
-1. 편집기 저장소 루트에서 패키지를 만듭니다.
-
-```sh
-npm pack
-```
-
-2. 생성된 `fresh-web-editor-0.1.0.tgz`를 사용할 앱의 `package.json` 옆에 복사하고, 그 디렉터리에서 설치합니다.
-
-```sh
-npm install ./fresh-web-editor-0.1.0.tgz
-```
-
-### 배포된 패키지로 설치
-
-npm 레지스트리에 공개한 뒤에는 앱 디렉터리에서 다음 명령으로 설치할 수 있습니다.
-
 ```sh
 npm install fresh-web-editor
 ```
-
-GitHub의 기본 브랜치에서 설치하려면 앱 디렉터리에서 `npm install git+https://github.com/Kor-Fresh/fresh-web-editor.git`을 실행합니다. 소스에서 설치하면 `prepare` 단계가 편집기 화면과 스타일을 빌드합니다.
 
 ## React 프로젝트
 

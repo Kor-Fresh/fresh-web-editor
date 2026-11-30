@@ -37,26 +37,6 @@ Open the local URL printed in the terminal, edit the document, and click **저�
 
 The components support React 18 or 19 and Vue 3.3 or later in the 3.x series.
 
-### From a local package
-
-1. Build the package in the editor repository root.
-
-```sh
-npm pack
-```
-
-2. Copy `fresh-web-editor-0.1.0.tgz` next to your app’s `package.json` and install it from that directory.
-
-```sh
-npm install ./fresh-web-editor-0.1.0.tgz
-```
-
-### From GitHub or npm
-
-To install from the default GitHub branch, run `npm install git+https://github.com/Kor-Fresh/fresh-web-editor.git` in your app directory. The `prepare` script builds the editor interface and styles when installing from source.
-
-Once the package is published to the npm registry, you can install it by name.
-
 ```sh
 npm install fresh-web-editor
 ```
