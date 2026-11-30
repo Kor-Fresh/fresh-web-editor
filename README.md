@@ -1,6 +1,6 @@
 # Fresh Web Editor
 
-[English](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.md) · [한국어](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.ko.md) · [简体中文](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.zh-CN.md)
+[English](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.md) · [한국어](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/docs/README.ko.md) · [简体中文](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/docs/README.zh-CN.md)
 
 Fresh Web Editor is a rich text editor with a Korean interface for React, Vue 3, and plain JavaScript. For a standalone preview, open `index.html` from the repository root in a browser.
 
