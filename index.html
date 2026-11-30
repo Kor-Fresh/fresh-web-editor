@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+	<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Fresh Web Editor</title>
+	<link rel="stylesheet" href="editor.css" />
+	<main>
+		<header>
+			<div>
+
+				<h1>Fresh Web Editor</h1>
+			</div>
+			<button id="download">문서 저장</button>
+		</header>
+		<section class="frame" aria-label="문서 편집">
+			<div id="insert-tools" role="toolbar" aria-label="삽입 및 문서 도구"></div>
+			<div id="tools" class="tools" role="toolbar" aria-label="본문 서식"></div>
+			<div id="context" class="tools" hidden aria-label="빠른 편집"></div>
+			<div class="sheet">
+				<article
+					id="body"
+					class="document"
+					contenteditable="true"
+					role="textbox"
+					aria-multiline="true"
+					aria-label="품의 본문"
+					spellcheck="true"
+				>
+					<p><br /></p>
+				</article>
+			</div>
+			<footer>
+				<span id="status" role="status">이 브라우저에 임시저장됩니다</span><span id="count">0자</span>
+			</footer>
+		</section>
+		<section id="save-example" hidden>
+			<button id="save-example-button" type="button">저장하기</button>
+			<h2>저장한 HTML</h2>
+			<pre><code id="saved-html">저장하면 HTML 코드가 표시됩니다.</code></pre>
+		</section>
+	</main>
+	<dialog id="panel">
+		<form method="dialog">
+			<div class="dialog-heading">
+				<h2></h2>
+				<button id="dialog-close" type="button" aria-label="닫기" title="닫기">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12 M18 6 6 18" /></svg>
+				</button>
+			</div>
+			<div id="fields"></div>
+			<div class="actions">
+				<button id="accept" value="ok">적용</button>
+			</div>
+		</form>
+	</dialog>
+	<input type="file" id="openfile" accept=".html,.htm,.txt,text/html,text/plain" hidden />
+	<input type="file" id="imagefile" accept="image/png,image/jpeg,image/gif,image/webp" hidden />
+	<script defer src="editor.js"></script>
+</html>
