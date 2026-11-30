@@ -4,27 +4,115 @@
 
 ## 설치
 
-npm 레지스트리에 공개한 뒤에는 사용하는 프로젝트에서 다음과 같이 설치합니다.
+기존 React 18·19 또는 Vue 3.3 이상(3.x) 프로젝트에 설치합니다.
+
+### 로컬 패키지로 설치
+
+1. 편집기 저장소 루트에서 패키지를 만듭니다.
 
 ```sh
-npm i fresh-web-editor
+npm pack
 ```
 
-공개 전에는 편집기 프로젝트에서 `npm pack`을 실행하고, 사용하는 프로젝트에서 생성된 설치 파일을 지정합니다.
+2. 생성된 `fresh-web-editor-0.1.0.tgz`를 사용할 앱의 `package.json` 옆에 복사하고, 그 디렉터리에서 설치합니다.
 
 ```sh
-npm i "C:/FRESH/Souece/fresh-web-editor/fresh-web-editor-0.1.0.tgz"
+npm install ./fresh-web-editor-0.1.0.tgz
 ```
 
-Git 저장소에 올린 후에는 `npm i git+https://github.com/<소유자>/<저장소>.git#<태그 또는 브랜치>`로 설치할 수 있습니다. 소스에서 설치할 때 prepare 단계가 편집기 화면과 스타일을 패키지로 빌드합니다. React와 Vue는 선택적 의존성으로, 사용하는 컴포넌트에 해당하는 프레임워크만 필요합니다.
+### 배포된 패키지로 설치
 
-## 사용 예시
+npm 레지스트리에 공개한 뒤에는 앱 디렉터리에서 다음 명령으로 설치할 수 있습니다.
 
-[React 예제](examples/react/DocumentForm.jsx) 또는 [Vue 3 예제](examples/vue/DocumentForm.vue)를 사용하는 앱에 복사하고 화면에 `<DocumentForm />`을 배치합니다. 설치 패키지에도 같은 예제가 `examples/` 폴더에 포함되어 있습니다.
+```sh
+npm install fresh-web-editor
+```
 
-본문을 편집하고 **저장하기**를 누르면 버튼 아래 **저장한 HTML**에 그 시점의 본문 코드가 표시됩니다. 이후 편집한 내용은 다시 저장할 때 반영됩니다. 예제는 저장 결과를 컴포넌트 상태에 보관하며, 앱의 저장 API는 각 예제의 `saveDocument`에서 연결할 수 있습니다.
+GitHub에 배포한 경우에는 `npm install "git+https://github.com/<소유자>/<저장소>.git#<태그 또는 브랜치>"`에서 저장소와 버전을 지정합니다. 소스에서 설치하면 `prepare` 단계가 편집기 화면과 스타일을 빌드합니다.
 
-브라우저에서 [미리보기](index.html)를 열면 같은 동작을 확인할 수 있습니다. 상단의 **문서 저장**은 HTML 파일을 내려받고, 편집기 아래의 **저장하기**는 코드를 화면에 표시합니다.
+## React 프로젝트
+
+아래 코드를 앱의 `src/DocumentForm.jsx`에 저장합니다. `onChange`는 편집할 때마다 현재 HTML을 전달하고, **저장하기** 버튼은 클릭한 시점의 값을 `savedHtml`에 보관합니다. [React 예제 파일](examples/react/DocumentForm.jsx)
+
+```jsx
+import { useState } from 'react';
+import { Editor } from 'fresh-web-editor/react';
+
+export default function DocumentForm() {
+	const [html, setHtml] = useState('<p>문서를 편집해 보세요.</p>');
+	const [savedHtml, setSavedHtml] = useState(null);
+
+	function saveDocument() {
+		setSavedHtml(html);
+	}
+
+	return (
+		<section>
+			<Editor value={html} onChange={setHtml} />
+			<button type="button" onClick={saveDocument}>저장하기</button>
+			<h2>저장한 HTML</h2>
+			<pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}><code>{savedHtml ?? '저장하면 HTML 코드가 표시됩니다.'}</code></pre>
+		</section>
+	);
+}
+```
+
+`src/App.jsx`에서 다음과 같이 표시합니다.
+
+```jsx
+import DocumentForm from './DocumentForm.jsx';
+
+export default function App() {
+  return <DocumentForm />;
+}
+```
+
+## Vue 3 프로젝트
+
+아래 코드를 앱의 `src/DocumentForm.vue`에 저장합니다. `v-model`로 편집 중인 HTML을 받고, **저장하기** 버튼의 `@click`에서 출력할 값을 갱신합니다. [Vue 예제 파일](examples/vue/DocumentForm.vue)
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Editor } from 'fresh-web-editor/vue';
+
+const html = ref('<p>문서를 편집해 보세요.</p>');
+const savedHtml = ref(null);
+
+function saveDocument() {
+	savedHtml.value = html.value;
+}
+</script>
+
+<template>
+	<section>
+		<Editor v-model="html" />
+		<button type="button" @click="saveDocument">저장하기</button>
+		<h2>저장한 HTML</h2>
+		<pre style="white-space: pre-wrap; overflow-wrap: anywhere"><code>{{ savedHtml ?? '저장하면 HTML 코드가 표시됩니다.' }}</code></pre>
+	</section>
+</template>
+```
+
+`src/App.vue`에서 다음과 같이 표시합니다.
+
+```vue
+<script setup>
+import DocumentForm from './DocumentForm.vue';
+</script>
+
+<template>
+  <DocumentForm />
+</template>
+```
+
+## 저장 결과 확인
+
+앱의 개발 서버를 실행합니다(Vite 기본 프로젝트에서는 `npm run dev`). 초기 본문 그대로 **저장하기**를 누르면 버튼 아래 **저장한 HTML**에 `<p>문서를 편집해 보세요.</p>`가 코드로 표시됩니다. 본문을 수정하면 이전 출력이 유지되고, 다시 저장하면 새 HTML이 표시됩니다.
+
+두 예제는 저장 결과를 컴포넌트 상태에 보관합니다. 서버에 보관하려면 각 예제의 `saveDocument`에서 현재 HTML을 앱의 저장 API로 전달합니다.
+
+편집기 저장소에서는 [미리보기](index.html)를 브라우저로 열어 같은 동작을 확인할 수 있습니다. 상단의 **문서 저장**은 HTML 파일을 내려받고, 편집기 아래의 **저장하기**는 코드를 화면에 표시합니다.
 
 두 컴포넌트는 HTML 문자열을 전달한다. 브라우저 임시저장이 필요한 경우 문서와 사용자별로 구분한 draftKey를 전달한다. 서버 저장과 첨부파일 업로드는 사용하는 앱에서 담당한다. 편집기는 내부 프레임에 화면을 구성하므로 운영 서비스의 콘텐츠 보안 정책에서 인라인 스크립트와 스타일을 제한하는 경우 별도 검증이 필요하다.
 
