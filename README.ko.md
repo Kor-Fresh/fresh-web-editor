@@ -1,8 +1,10 @@
 # Fresh Web Editor
 
-[English](./README.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-CN.md)
+[English](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.md) · [한국어](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.ko.md) · [简体中文](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.zh-CN.md)
 
 한국어 문서 편집기입니다. React, Vue 3 또는 일반 JavaScript에서 사용할 수 있습니다. 미리보기는 프로젝트 루트의 index.html을 브라우저로 열면 됩니다.
+
+![한국어 서식 도구와 회의록 예시가 표시된 Fresh Web Editor](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/editor-preview.png)
 
 ## 저장소에서 예제 바로 실행
 
@@ -43,7 +45,7 @@ npm install fresh-web-editor
 
 ## React 프로젝트
 
-아래 코드를 앱의 `src/DocumentForm.jsx`에 저장합니다. `onChange`는 편집할 때마다 현재 HTML을 전달하고, **저장하기** 버튼은 클릭한 시점의 값을 `savedHtml`에 보관합니다. [React 예제 파일](examples/react/DocumentForm.jsx)
+아래 코드를 앱의 `src/DocumentForm.jsx`에 저장합니다. `onChange`는 편집할 때마다 현재 HTML을 전달하고, **저장하기** 버튼은 클릭한 시점의 값을 `savedHtml`에 보관합니다. [React 예제 파일](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/react/DocumentForm.jsx)
 
 ```jsx
 import { useState } from 'react';
@@ -80,7 +82,7 @@ export default function App() {
 
 ## Vue 3 프로젝트
 
-아래 코드를 앱의 `src/DocumentForm.vue`에 저장합니다. `v-model`로 편집 중인 HTML을 받고, **저장하기** 버튼의 `@click`에서 출력할 값을 갱신합니다. [Vue 예제 파일](examples/vue/DocumentForm.vue)
+아래 코드를 앱의 `src/DocumentForm.vue`에 저장합니다. `v-model`로 편집 중인 HTML을 받고, **저장하기** 버튼의 `@click`에서 출력할 값을 갱신합니다. [Vue 예제 파일](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/vue/DocumentForm.vue)
 
 ```vue
 <script setup>
