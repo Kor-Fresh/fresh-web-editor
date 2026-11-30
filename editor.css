@@ -903,3 +903,15 @@ body.expanded main {
 		display: none;
 	}
 }
+#save-example {
+	margin-top: 1rem;
+}
+#save-example pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+@media print {
+	#save-example {
+		display: none;
+	}
+}

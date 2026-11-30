@@ -6,6 +6,7 @@
     "core.js",
     "dist",
     "adapters",
+    "examples",
     "index.d.ts"
   ],
   "exports": {

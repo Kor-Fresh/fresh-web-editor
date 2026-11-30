@@ -20,28 +20,11 @@ Git 저장소에 올린 후에는 `npm i git+https://github.com/<소유자>/<저
 
 ## 사용 예시
 
-React에서 사용한다.
+[React 예제](examples/react/DocumentForm.jsx) 또는 [Vue 3 예제](examples/vue/DocumentForm.vue)를 사용하는 앱에 복사하고 화면에 `<DocumentForm />`을 배치합니다. 설치 패키지에도 같은 예제가 `examples/` 폴더에 포함되어 있습니다.
 
-```jsx
-import { useState } from 'react';
-import { Editor } from 'fresh-web-editor/react';
+본문을 편집하고 **저장하기**를 누르면 버튼 아래 **저장한 HTML**에 그 시점의 본문 코드가 표시됩니다. 이후 편집한 내용은 다시 저장할 때 반영됩니다. 예제는 저장 결과를 컴포넌트 상태에 보관하며, 앱의 저장 API는 각 예제의 `saveDocument`에서 연결할 수 있습니다.
 
-export default function DocumentForm() {
-  const [html, setHtml] = useState('');
-  return <Editor value={html} onChange={setHtml} />;
-}
-```
-
-Vue 3에서 사용한다.
-
-```vue
-<script setup>
-import { ref } from 'vue';
-import { Editor } from 'fresh-web-editor/vue';
-const html = ref('');
-</script>
-<template><Editor v-model="html" /></template>
-```
+브라우저에서 [미리보기](index.html)를 열면 같은 동작을 확인할 수 있습니다. 상단의 **문서 저장**은 HTML 파일을 내려받고, 편집기 아래의 **저장하기**는 코드를 화면에 표시합니다.
 
 두 컴포넌트는 HTML 문자열을 전달한다. 브라우저 임시저장이 필요한 경우 문서와 사용자별로 구분한 draftKey를 전달한다. 서버 저장과 첨부파일 업로드는 사용하는 앱에서 담당한다. 편집기는 내부 프레임에 화면을 구성하므로 운영 서비스의 콘텐츠 보안 정책에서 인라인 스크립트와 스타일을 제한하는 경우 별도 검증이 필요하다.
 

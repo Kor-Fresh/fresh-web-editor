@@ -2057,3 +2057,9 @@ window.koreanEditor = {
 	},
 	flush: persist,
 };
+if (!embedded) {
+	$('save-example').hidden = false;
+	$('save-example-button').onclick = () => {
+		$('saved-html').textContent = window.koreanEditor.getHTML();
+	};
+}
