@@ -1,0 +1,56 @@
+{
+  "name": "fresh-web-editor",
+  "version": "0.1.5",
+  "type": "module",
+  "files": [
+    "core.js",
+    "dist",
+    "adapters",
+    "examples",
+    "index.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./core.js"
+    },
+    "./react": {
+      "types": "./adapters/react.d.ts",
+      "default": "./adapters/react.js"
+    },
+    "./vue": {
+      "types": "./adapters/vue.d.ts",
+      "default": "./adapters/vue.js"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "vue": "^3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "description": "한국어 문서 편집기와 React·Vue 컴포넌트",
+  "keywords": [
+    "rich-text-editor",
+    "wysiwyg",
+    "html-editor",
+    "document-editor",
+    "react",
+    "vue3",
+    "vanilla-js",
+    "contenteditable",
+    "korean",
+    "웹에디터",
+    "문서편집기"
+  ]
+}
