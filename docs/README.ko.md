@@ -24,35 +24,6 @@
 
 ![셀을 선택하면 합치기, 분할, 너비 맞춤 도구가 나타납니다.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/cell-quick-toolbar.png)
 
-## 저장소에서 예제 바로 실행
-
-Node.js 22와 npm이 설치된 환경에서 저장소를 내려받습니다.
-
-```sh
-git clone https://github.com/Kor-Fresh/fresh-web-editor.git
-cd fresh-web-editor
-```
-
-아래 명령은 각각 저장소 루트에서 시작합니다. 각 앱은 로컬 편집기 패키지를 사용하며, 개발 서버를 시작할 때 편집기를 자동으로 빌드합니다.
-
-### React 예제
-
-```sh
-cd examples/react
-npm install
-npm run dev
-```
-
-### Vue 3 예제
-
-```sh
-cd examples/vue
-npm install
-npm run dev
-```
-
-터미널에 표시된 로컬 주소를 열고 본문을 편집한 뒤 **저장하기**를 누릅니다. 버튼 아래 **저장한 HTML**에서 저장 시점의 코드를 확인할 수 있습니다. 두 앱을 함께 실행하려면 별도 터미널을 사용합니다.
-
 ## 기존 프로젝트에 설치
 
 기존 React 18·19 또는 Vue 3.3 이상(3.x) 프로젝트에 설치합니다.
