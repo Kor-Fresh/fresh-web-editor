@@ -1,0 +1,17 @@
+{
+  "name": "fresh-editor-vue-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm --prefix ../.. run build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "fresh-web-editor": "file:../..",
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.0.0"
+  }
+}

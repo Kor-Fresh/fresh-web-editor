@@ -2,7 +2,36 @@
 
 한국어 문서 편집기입니다. React, Vue 3 또는 일반 JavaScript에서 사용할 수 있습니다. 미리보기는 프로젝트 루트의 index.html을 브라우저로 열면 됩니다.
 
-## 설치
+## 저장소에서 예제 바로 실행
+
+Node.js 22와 npm이 설치된 환경에서 저장소를 내려받습니다.
+
+```sh
+git clone https://github.com/Kor-Fresh/fresh-web-editor.git
+cd fresh-web-editor
+```
+
+아래 명령은 각각 저장소 루트에서 시작합니다. 각 앱은 로컬 편집기 패키지를 사용하며, 개발 서버를 시작할 때 편집기를 자동으로 빌드합니다.
+
+### React 예제
+
+```sh
+cd examples/react
+npm install
+npm run dev
+```
+
+### Vue 3 예제
+
+```sh
+cd examples/vue
+npm install
+npm run dev
+```
+
+터미널에 표시된 로컬 주소를 열고 본문을 편집한 뒤 **저장하기**를 누릅니다. 버튼 아래 **저장한 HTML**에서 저장 시점의 코드를 확인할 수 있습니다. 두 앱을 함께 실행하려면 별도 터미널을 사용합니다.
+
+## 기존 프로젝트에 설치
 
 기존 React 18·19 또는 Vue 3.3 이상(3.x) 프로젝트에 설치합니다.
 
@@ -28,7 +57,7 @@ npm 레지스트리에 공개한 뒤에는 앱 디렉터리에서 다음 명령�
 npm install fresh-web-editor
 ```
 
-GitHub에 배포한 경우에는 `npm install "git+https://github.com/<소유자>/<저장소>.git#<태그 또는 브랜치>"`에서 저장소와 버전을 지정합니다. 소스에서 설치하면 `prepare` 단계가 편집기 화면과 스타일을 빌드합니다.
+GitHub의 기본 브랜치에서 설치하려면 앱 디렉터리에서 `npm install git+https://github.com/Kor-Fresh/fresh-web-editor.git`을 실행합니다. 소스에서 설치하면 `prepare` 단계가 편집기 화면과 스타일을 빌드합니다.
 
 ## React 프로젝트
 
