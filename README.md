@@ -1,8 +1,10 @@
 # Fresh Web Editor
 
-[English](./README.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-CN.md)
+[English](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.md) · [한국어](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.ko.md) · [简体中文](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.zh-CN.md)
 
 Fresh Web Editor is a rich text editor with a Korean interface for React, Vue 3, and plain JavaScript. For a standalone preview, open `index.html` from the repository root in a browser.
+
+![Fresh Web Editor with its Korean formatting toolbar and a sample meeting document](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/editor-preview.png)
 
 ## Run an example
 
@@ -37,33 +39,13 @@ Open the local URL printed in the terminal, edit the document, and click **저�
 
 The components support React 18 or 19 and Vue 3.3 or later in the 3.x series.
 
-### From a local package
-
-1. Build the package in the editor repository root.
-
-```sh
-npm pack
-```
-
-2. Copy `fresh-web-editor-0.1.0.tgz` next to your app’s `package.json` and install it from that directory.
-
-```sh
-npm install ./fresh-web-editor-0.1.0.tgz
-```
-
-### From GitHub or npm
-
-To install from the default GitHub branch, run `npm install git+https://github.com/Kor-Fresh/fresh-web-editor.git` in your app directory. The `prepare` script builds the editor interface and styles when installing from source.
-
-Once the package is published to the npm registry, you can install it by name.
-
 ```sh
 npm install fresh-web-editor
 ```
 
 ## React integration
 
-Save the following component as `src/DocumentForm.jsx`. The editor passes the current HTML to `onChange` after each edit. The Save button copies that value into `savedHtml`. [React example source](examples/react/DocumentForm.jsx)
+Save the following component as `src/DocumentForm.jsx`. The editor passes the current HTML to `onChange` after each edit. The Save button copies that value into `savedHtml`. [React example source](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/react/DocumentForm.jsx)
 
 ```jsx
 import { useState } from 'react';
@@ -100,7 +82,7 @@ export default function App() {
 
 ## Vue 3 integration
 
-Save the following component as `src/DocumentForm.vue`. The editor updates the HTML through `v-model`. The Save button’s `@click` handler copies it into `savedHtml`. [Vue example source](examples/vue/DocumentForm.vue)
+Save the following component as `src/DocumentForm.vue`. The editor updates the HTML through `v-model`. The Save button’s `@click` handler copies it into `savedHtml`. [Vue example source](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/vue/DocumentForm.vue)
 
 ```vue
 <script setup>

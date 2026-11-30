@@ -1,8 +1,10 @@
 # Fresh Web Editor
 
-[English](./README.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-CN.md)
+[English](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.md) · [한국어](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.ko.md) · [简体中文](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/README.zh-CN.md)
 
 Fresh Web Editor 是一款采用韩语界面的富文本编辑器，可用于 React、Vue 3 和原生 JavaScript 项目。在浏览器中打开仓库根目录的 `index.html` 即可预览独立版编辑器。
+
+![Fresh Web Editor 的韩语格式工具栏和会议记录示例](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/editor-preview.png)
 
 ## 运行示例
 
@@ -37,33 +39,13 @@ npm run dev
 
 组件支持 React 18、React 19，以及 Vue 3.3 及以上的 3.x 版本。
 
-### 从本地安装包安装
-
-1. 在编辑器仓库根目录打包。
-
-```sh
-npm pack
-```
-
-2. 将生成的 `fresh-web-editor-0.1.0.tgz` 复制到应用的 `package.json` 所在目录，在该目录中执行安装命令。
-
-```sh
-npm install ./fresh-web-editor-0.1.0.tgz
-```
-
-### 从 GitHub 或 npm 安装
-
-要安装 GitHub 默认分支的版本，请在应用目录中运行 `npm install git+https://github.com/Kor-Fresh/fresh-web-editor.git`。从源码安装时，`prepare` 脚本会构建编辑器界面和样式。
-
-发布到 npm 后，可使用包名安装。
-
 ```sh
 npm install fresh-web-editor
 ```
 
 ## 在 React 中使用
 
-将以下组件保存为 `src/DocumentForm.jsx`。每次编辑后，`onChange` 都会收到当前 HTML。点击保存按钮时，组件将此值复制到 `savedHtml`。[React 示例源码](examples/react/DocumentForm.jsx)
+将以下组件保存为 `src/DocumentForm.jsx`。每次编辑后，`onChange` 都会收到当前 HTML。点击保存按钮时，组件将此值复制到 `savedHtml`。[React 示例源码](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/react/DocumentForm.jsx)
 
 ```jsx
 import { useState } from 'react';
@@ -100,7 +82,7 @@ export default function App() {
 
 ## 在 Vue 3 中使用
 
-将以下组件保存为 `src/DocumentForm.vue`。编辑器通过 `v-model` 更新当前 HTML，保存按钮的 `@click` 处理函数将其复制到 `savedHtml`。[Vue 示例源码](examples/vue/DocumentForm.vue)
+将以下组件保存为 `src/DocumentForm.vue`。编辑器通过 `v-model` 更新当前 HTML，保存按钮的 `@click` 处理函数将其复制到 `savedHtml`。[Vue 示例源码](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/vue/DocumentForm.vue)
 
 ```vue
 <script setup>
