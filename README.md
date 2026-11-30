@@ -24,35 +24,6 @@ Select cells to open the table tools for merging, splitting, and adjusting width
 
 ![Select cells to open the table tools for merging, splitting, and adjusting widths.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/cell-quick-toolbar.png)
 
-## Run an example
-
-With Node.js 22 and npm installed, clone the repository.
-
-```sh
-git clone https://github.com/Kor-Fresh/fresh-web-editor.git
-cd fresh-web-editor
-```
-
-Start either example from the repository root. Each app builds the local editor package when its development server starts.
-
-### React
-
-```sh
-cd examples/react
-npm install
-npm run dev
-```
-
-### Vue 3
-
-```sh
-cd examples/vue
-npm install
-npm run dev
-```
-
-Open the local URL printed in the terminal, edit the document, and click **저장하기** (Save). The **저장한 HTML** (Saved HTML) section shows the markup as it was when you clicked. To run both apps at once, use separate terminals.
-
 ## Install in an existing project
 
 The components support React 18 or 19 and Vue 3.3 or later in the 3.x series.

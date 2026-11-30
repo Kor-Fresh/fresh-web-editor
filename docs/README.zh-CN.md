@@ -24,35 +24,6 @@ Fresh Web Editor 是一款采用韩语界面的富文本编辑器，可用于 Re
 
 ![选中单元格即可打开合并、拆分和调整宽度的工具。](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/cell-quick-toolbar.png)
 
-## 运行示例
-
-安装 Node.js 22 和 npm 后，克隆仓库。
-
-```sh
-git clone https://github.com/Kor-Fresh/fresh-web-editor.git
-cd fresh-web-editor
-```
-
-从仓库根目录选择一个示例运行。启动开发服务器时，示例应用会自动构建本地编辑器包。
-
-### React 示例
-
-```sh
-cd examples/react
-npm install
-npm run dev
-```
-
-### Vue 3 示例
-
-```sh
-cd examples/vue
-npm install
-npm run dev
-```
-
-打开终端显示的本地地址，编辑正文，然后点击 **저장하기**（保存）。按钮下方的 **저장한 HTML**（已保存的 HTML）会显示点击时的源代码。如需同时运行两个示例，请分别使用两个终端。
-
 ## 安装到现有项目
 
 组件支持 React 18、React 19，以及 Vue 3.3 及以上的 3.x 版本。
