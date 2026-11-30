@@ -6,6 +6,24 @@
 
 ![한국어 서식 도구와 회의록 예시가 표시된 Fresh Web Editor](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/editor-preview.png)
 
+## 편집 도구
+
+본문을 선택하면 글꼴과 서식을 바꾸는 퀵툴바가 나타납니다.
+
+![본문을 선택하면 글꼴과 서식을 바꾸는 퀵툴바가 나타납니다.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/text-quick-toolbar.png)
+
+삽입한 이미지를 선택하면 정렬, 크기 변경, 삭제 도구가 나타납니다.
+
+![삽입한 이미지를 선택하면 정렬, 크기 변경, 삭제 도구가 나타납니다.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/image-quick-toolbar.png)
+
+표 왼쪽의 +를 누르면 행이, 위쪽의 +를 누르면 열이 추가됩니다.
+
+![표 왼쪽의 +를 누르면 행이, 위쪽의 +를 누르면 열이 추가됩니다.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/table-insertion.gif)
+
+셀을 선택하면 합치기, 분할, 너비 맞춤 도구가 나타납니다.
+
+![셀을 선택하면 합치기, 분할, 너비 맞춤 도구가 나타납니다.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/cell-quick-toolbar.png)
+
 ## 저장소에서 예제 바로 실행
 
 Node.js 22와 npm이 설치된 환경에서 저장소를 내려받습니다.

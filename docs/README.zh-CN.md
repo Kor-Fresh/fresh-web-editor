@@ -6,6 +6,24 @@ Fresh Web Editor 是一款采用韩语界面的富文本编辑器，可用于 Re
 
 ![Fresh Web Editor 的韩语格式工具栏和会议记录示例](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/editor-preview.png)
 
+## 编辑工具
+
+选中文字即可打开格式工具栏。
+
+![选中文字即可打开格式工具栏。](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/text-quick-toolbar.png)
+
+选中插入的图片即可调整对齐方式、改变大小或删除图片。
+
+![选中插入的图片即可调整对齐方式、改变大小或删除图片。](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/image-quick-toolbar.png)
+
+点击表格左侧的 + 添加一行，点击顶部的 + 添加一列。
+
+![点击表格左侧的 + 添加一行，点击顶部的 + 添加一列。](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/table-insertion.gif)
+
+选中单元格即可打开合并、拆分和调整宽度的工具。
+
+![选中单元格即可打开合并、拆分和调整宽度的工具。](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/cell-quick-toolbar.png)
+
 ## 运行示例
 
 安装 Node.js 22 和 npm 后，克隆仓库。

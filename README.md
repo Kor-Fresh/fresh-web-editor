@@ -6,6 +6,24 @@ Fresh Web Editor is a rich text editor with a Korean interface for React, Vue 3,
 
 ![Fresh Web Editor with its Korean formatting toolbar and a sample meeting document](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/editor-preview.png)
 
+## Editing tools
+
+Select text to change its formatting.
+
+![Select text to change its formatting.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/text-quick-toolbar.png)
+
+Select an inserted image to align, resize, or delete it.
+
+![Select an inserted image to align, resize, or delete it.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/image-quick-toolbar.png)
+
+Use the + on the left to insert a row and the + at the top to insert a column.
+
+![Use the + on the left to insert a row and the + at the top to insert a column.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/table-insertion.gif)
+
+Select cells to open the table tools for merging, splitting, and adjusting widths.
+
+![Select cells to open the table tools for merging, splitting, and adjusting widths.](https://raw.githubusercontent.com/Kor-Fresh/fresh-web-editor/main/docs/images/cell-quick-toolbar.png)
+
 ## Run an example
 
 With Node.js 22 and npm installed, clone the repository.
