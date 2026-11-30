@@ -1,0 +1,42 @@
+{
+  "name": "fresh-web-editor",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "core.js",
+    "dist",
+    "adapters",
+    "index.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./core.js"
+    },
+    "./react": {
+      "types": "./adapters/react.d.ts",
+      "default": "./adapters/react.js"
+    },
+    "./vue": {
+      "types": "./adapters/vue.d.ts",
+      "default": "./adapters/vue.js"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "vue": "^3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "description": "한국어 문서 편집기와 React·Vue 컴포넌트"
+}
