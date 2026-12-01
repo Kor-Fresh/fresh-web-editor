@@ -124,6 +124,7 @@ function changed() {
 		document.dispatchEvent(new CustomEvent('editor-change', { detail: clean(editor.innerHTML) }));
 }
 function command(name, value = null) {
+	if (targetRect && cellStart?.isConnected && formatSelectedCells(name, value)) return;
 	restore();
 	document.execCommand(name, false, value);
 	remember();
@@ -327,6 +328,17 @@ function blockNode() {
 	return el && el !== editor && editor.contains(el) ? el : null;
 }
 function updateBlock(key, value) {
+	if (targetRect && cellStart?.isConnected) {
+		changeStyle((model, chosen) => {
+			for (const { el } of chosen) {
+				for (const block of [el, ...el.querySelectorAll('p,div,h1,h2,h3,h4,li,blockquote,pre')]) {
+					if (key === 'dir') block.dir = value;
+					else block.style[key] = value;
+				}
+			}
+		});
+		return;
+	}
 	restore();
 	let el = blockNode();
 	if (!el) {
@@ -664,9 +676,19 @@ function mark(first, last) {
 		endX: Math.max(a.x + a.w, b.x + b.w),
 		endY: Math.max(a.y + a.h, b.y + b.h),
 	};
-	const intersect = cells.filter((c) => c.x < r.endX && c.x + c.w > r.x && c.y < r.endY && c.y + c.h > r.y);
-	if (intersect.some((c) => c.x < r.x || c.x + c.w > r.endX || c.y < r.y || c.y + c.h > r.endY))
-		return status('병합된 셀 전체가 포함되도록 범위를 선택하세요.');
+	let intersect;
+	let previousCount = -1;
+	do {
+		intersect = cells.filter((c) => c.x < r.endX && c.x + c.w > r.x && c.y < r.endY && c.y + c.h > r.y);
+		if (intersect.length === previousCount) break;
+		previousCount = intersect.length;
+		for (const c of intersect) {
+			r.x = Math.min(r.x, c.x);
+			r.y = Math.min(r.y, c.y);
+			r.endX = Math.max(r.endX, c.x + c.w);
+			r.endY = Math.max(r.endY, c.y + c.h);
+		}
+	} while (true);
 	intersect.forEach((c) => c.el.classList.add('selected'));
 	targetRect = r;
 }
@@ -850,6 +872,7 @@ function editTable(op, boundary) {
 	let entries = cells.slice(),
 		H = height,
 		W = width;
+	const rowHeights = Array.from(table.rows, row => row.style.height);
 	if (op === '표 삭제') entries = [];
 	else if (op === '셀 합치기') {
 		const r = targetRect;
@@ -878,7 +901,10 @@ function editTable(op, boundary) {
 				else if (entry[axis] + entry[span] > current[axis]) entry[span]++;
 			}
 			current[span]++;
-			if (vertical) H++;
+			if (vertical) {
+				H++;
+				rowHeights.splice(y + 1, 0, '');
+			}
 			else W++;
 		}
 		const second = fresh(x, y);
@@ -914,7 +940,11 @@ function editTable(op, boundary) {
 			else if (c[axis] + c[span] > at) c[span]++;
 		}
 		entries = entries.filter((c) => c.w && c.h);
-		if (row) H += del ? -1 : 1;
+		if (row) {
+			H += del ? -1 : 1;
+			if (del) rowHeights.splice(at, 1);
+			else rowHeights.splice(at, 0, '');
+		}
 		else W += del ? -1 : 1;
 		if (!del)
 			for (let q = 0; q < (row ? W : H); q++) {
@@ -936,6 +966,7 @@ function editTable(op, boundary) {
 	const tbody = document.createElement('tbody');
 	for (let i = 0; i < H; i++) {
 		const tr = tbody.insertRow();
+		tr.style.height = rowHeights[i];
 		for (const c of entries.filter((c) => c.y === i).sort((a, b) => a.x - b.x)) {
 			c.el.colSpan = c.w;
 			c.el.rowSpan = c.h;
@@ -944,7 +975,9 @@ function editTable(op, boundary) {
 		}
 	}
 	const caption = table.caption?.cloneNode(true);
+	const columns = W === width && op !== '너비 맞춤' ? table.querySelector(':scope > colgroup') : null;
 	table.replaceChildren(tbody);
+	if (columns) table.prepend(columns);
 	if (caption) table.prepend(caption);
 	const tables = Array.from(editor.querySelectorAll('table')),
 		index = tables.indexOf(original);
@@ -1264,7 +1297,7 @@ function changeStyle(apply) {
 			? c.x >= range.x && c.x < range.endX && c.y >= range.y && c.y < range.endY
 			: c.x === pos.x && c.y === pos.y,
 	);
-	apply(model, chosen);
+	apply(model, chosen, copy);
 	copy.querySelectorAll('.selected').forEach((el) => el.classList.remove('selected'));
 	hideStyles();
 	selectNode(original);
@@ -1274,6 +1307,70 @@ function changeStyle(apply) {
 	focusCell(next[pos.y][pos.x].el);
 	if (range) mark(next[range.y][range.x].el, next[range.endY - 1][range.endX - 1].el);
 	scheduleOverlay();
+}
+const cellAlignment = { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right', justifyFull: 'justify' };
+const cellTextCommands = new Set([
+	'bold', 'italic', 'underline', 'strikeThrough', 'superscript', 'subscript', 'fontName', 'fontSize',
+	'foreColor', 'hiliteColor', 'removeFormat', 'formatBlock', 'indent', 'outdent', 'insertOrderedList', 'insertUnorderedList',
+]);
+function formatSelectedCells(name, value) {
+	if (cellAlignment[name]) {
+		changeStyle((model, chosen) => {
+			for (const { el } of chosen)
+				for (const block of [el, ...el.querySelectorAll('p,div,h1,h2,h3,h4,li,blockquote,pre')])
+					block.style.textAlign = cellAlignment[name];
+		});
+		return true;
+	}
+	if (!cellTextCommands.has(name)) return false;
+	// 별도 문서에서 셀 내용을 편집하고 원본에는 하나의 실행 취소 단위로 반영한다.
+	const frame = document.createElement('iframe');
+	frame.className = 'cell-format-workspace';
+	frame.tabIndex = -1;
+	frame.setAttribute('aria-hidden', 'true');
+	document.body.append(frame);
+	try {
+		const doc = frame.contentDocument;
+		const toggle = ['bold', 'italic', 'underline', 'strikeThrough', 'superscript', 'subscript', 'insertOrderedList', 'insertUnorderedList'].includes(name);
+		changeStyle((model, chosen) => {
+			const originals = layout(cellStart.closest('table')).grid;
+			const items = chosen.map(({ el, x, y }) => {
+				const source = originals[y][x].el;
+				const holder = doc.createElement('div');
+				holder.contentEditable = 'true';
+				const style = getComputedStyle(source);
+				holder.style.fontWeight = style.fontWeight;
+				holder.style.fontStyle = style.fontStyle;
+				holder.innerHTML = el.innerHTML;
+				const empty = !holder.textContent && !holder.querySelector('img,video,audio,table,hr');
+				if (empty) {
+					const br = holder.querySelector('br');
+					if (br) br.replaceWith('\u200b');
+					else holder.append('\u200b');
+				}
+				doc.body.append(holder);
+				const range = doc.createRange();
+				range.selectNodeContents(holder);
+				const select = () => {
+					holder.focus();
+					doc.getSelection().removeAllRanges();
+					doc.getSelection().addRange(range);
+				};
+				select();
+				return { el, holder, empty, select, active: toggle && doc.queryCommandState(name) };
+			});
+			const enable = !items.every(item => item.active);
+			for (const { el, holder, empty, select, active } of items) {
+				if (toggle && enable === active) continue;
+				select();
+				doc.execCommand(name, false, value);
+				el.innerHTML = empty ? holder.innerHTML.replace('\u200b', '<br>') : holder.innerHTML;
+			}
+		});
+	} finally {
+		frame.remove();
+	}
+	return true;
 }
 const recentColors = [];
 function titleLine(label) {
@@ -1607,6 +1704,117 @@ function focusCell(cell) {
 	savedRange.collapse(true);
 	restore();
 }
+function columnBoundaries(model, bounds) {
+	const edges = Array(model.width + 1).fill(null);
+	for (const { el, x, w } of model.cells) {
+		const rect = el.getBoundingClientRect();
+		edges[x] = rect.left - bounds.left;
+		edges[x + w] = rect.right - bounds.left;
+	}
+	edges[0] = 0;
+	edges[model.width] = bounds.width;
+	// 모든 행에서 병합된 열의 내부 경계는 인접한 실제 경계 사이를 나눈다.
+	for (let start = 0; start < model.width;) {
+		let end = start + 1;
+		while (edges[end] === null) end++;
+		for (let i = start + 1; i < end; i++)
+			edges[i] = edges[start] + (edges[end] - edges[start]) * (i - start) / (end - start);
+		start = end;
+	}
+	return edges;
+}
+function resizeEdge(event) {
+	const cell = event.target.closest('td,th');
+	if (!cell || event.pointerType === 'touch') return null;
+	const rect = cell.getBoundingClientRect();
+	const table = cell.closest('table');
+	if (Math.abs(event.clientX - rect.right) <= 4) return { cell, table, column: true, after: true };
+	if (Math.abs(event.clientY - rect.bottom) <= 4) return { cell, table, column: false, after: true };
+	const outer = table.getBoundingClientRect();
+	if (Math.abs(event.clientX - rect.left) <= 4 && rect.left > outer.left + 4)
+		return { cell, table, column: true, after: false };
+	if (Math.abs(event.clientY - rect.top) <= 4 && rect.top > outer.top + 4)
+		return { cell, table, column: false, after: false };
+	return null;
+}
+let tableResize = null;
+editor.addEventListener('pointermove', event => {
+	if (tableResize || event.buttons) return;
+	const edge = resizeEdge(event);
+	editor.style.cursor = edge ? (edge.column ? 'col-resize' : 'row-resize') : '';
+});
+editor.addEventListener('pointerdown', event => {
+	if (event.button !== 0 || tableResize) return;
+	const edge = resizeEdge(event);
+	if (!edge) return;
+	const { table, cell, column, after } = edge;
+	const bounds = table.getBoundingClientRect();
+	const model = layout(table);
+	const entry = model.cells.find(c => c.el === cell);
+	const boundary = column ? entry.x + (after ? entry.w : 0) : entry.y + (after ? entry.h : 0);
+	if (!boundary) return;
+	const edges = column ? columnBoundaries(model, bounds) :
+		[...Array.from(table.rows, row => row.getBoundingClientRect().top - bounds.top), bounds.height];
+	const index = boundary - 1;
+	const size = edges[boundary] - edges[index];
+	const minimum = Math.min(size, column ? 32 : 24);
+	const outer = boundary === model.width;
+	let maximum = Infinity;
+	if (column) maximum = outer ? Math.max(0, editor.clientWidth - parseFloat(getComputedStyle(editor).paddingRight) -
+		(bounds.right - editor.getBoundingClientRect().left)) : Math.max(0, edges[boundary + 1] - edges[boundary] - 32);
+	event.preventDefault();
+	event.stopImmediatePropagation();
+	clearMarked();
+	focusCell(cell);
+	const guide = document.createElement('div');
+	guide.className = 'table-resize-guide';
+	sheet.append(guide);
+	const base = sheet.getBoundingClientRect();
+	guide.style.left = bounds.left - base.left + (column ? edges[boundary] : 0) + 'px';
+	guide.style.top = bounds.top - base.top + (column ? 0 : edges[boundary]) + 'px';
+	guide.style.width = (column ? 2 : bounds.width) + 'px';
+	guide.style.height = (column ? bounds.height : 2) + 'px';
+	const origin = column ? event.clientX : event.clientY;
+	function delta(e) {
+		return Math.max(minimum - size, Math.min(maximum, (column ? e.clientX : e.clientY) - origin));
+	}
+	function move(e) {
+		if (e.pointerId !== event.pointerId) return;
+		guide.style.transform = (column ? 'translateX(' : 'translateY(') + delta(e) + 'px)';
+	}
+	function finish(e) {
+		if (e.pointerId !== event.pointerId) return;
+		editor.removeEventListener('pointermove', move);
+		for (const type of ['pointerup','pointercancel','lostpointercapture']) editor.removeEventListener(type, finish);
+		guide.remove();
+		tableResize = null;
+		editor.style.cursor = '';
+		if (e.type !== 'pointerup' || !delta(e)) return;
+		const shift = delta(e);
+		changeStyle((copyModel, chosen, copy) => {
+			if (!column) {
+				copy.rows[index].style.height = size + shift + 'px';
+				return;
+			}
+			const widths = edges.slice(1).map((end, i) => end - edges[i]);
+			widths[index] += shift;
+			if (!outer) widths[boundary] -= shift;
+			const total = widths.reduce((sum, n) => sum + n, 0);
+			if (outer) copy.style.width = total + 'px';
+			const group = document.createElement('colgroup');
+			for (const width of widths) group.appendChild(document.createElement('col')).style.width = 100 * width / total + '%';
+			for (const old of copy.querySelectorAll(':scope > colgroup')) old.remove();
+			copy.insertBefore(group, copy.tHead || copy.tBodies[0] || copy.tFoot);
+			for (const c of copyModel.cells)
+				c.el.style.width = 100 * (widths.slice(c.x, c.x + c.w).reduce((sum, n) => sum + n, 0)) / total + '%';
+		});
+	}
+	tableResize = edge;
+	editor.setPointerCapture(event.pointerId);
+	editor.style.cursor = column ? 'col-resize' : 'row-resize';
+	editor.addEventListener('pointermove', move);
+	for (const type of ['pointerup','pointercancel','lostpointercapture']) editor.addEventListener(type, finish);
+}, true);
 function drawOverlay() {
 	if (activePicture) {
 		overlay.replaceChildren();
@@ -1629,11 +1837,7 @@ function drawOverlay() {
 	const { grid, width, height, cells } = layout(table);
 	const rowEdges = rows.map((row) => row.getBoundingClientRect().top - bounds.top);
 	rowEdges.push(bounds.height);
-	const columnEdges = Array.from({ length: width }, (_, x) => {
-		const entry = cells.find((item) => item.x === x);
-		return entry ? entry.el.getBoundingClientRect().left - bounds.left : (bounds.width * x) / width;
-	});
-	columnEdges.push(bounds.width);
+	const columnEdges = columnBoundaries({ cells, width }, bounds);
 	const left = bounds.left - base.left,
 		top = bounds.top - base.top;
 	const active = cells.find((item) => item.el === cell);
@@ -1680,6 +1884,18 @@ function drawOverlay() {
 		plus.style[isRow ? 'top' : 'left'] = edges[index + 1] + 'px';
 		overlay.append(plus);
 	}
+	const all = button('', () => {
+		focusCell(cells[0].el);
+		clearMarked();
+		for (const { el } of cells) el.classList.add('selected');
+		targetRect = { x: 0, y: 0, endX: width, endY: height };
+		quick();
+	});
+	all.className = 'table-rail corner';
+	all.title = '표 전체 선택';
+	all.setAttribute('aria-label', all.title);
+	all.setAttribute('aria-pressed', String(Boolean(targetRect && selectedCount === cells.length)));
+	overlay.append(all);
 	for (let i = 0; i < height; i++) rail(true, i);
 	for (let i = 0; i < width; i++) rail(false, i);
 	if (!targetRect || !koreanMenu.hidden) return;
@@ -1697,12 +1913,13 @@ function drawOverlay() {
 	}
 	const entireRow = range.x === 0 && range.endX === width && range.endY - range.y === 1;
 	const entireCol = range.y === 0 && range.endY === height && range.endX - range.x === 1;
-	const deletion = entireRow ? '행 삭제' : '열 삭제';
+	const entireTable = selectedCount === cells.length;
+	const deletion = entireTable ? '표 삭제' : entireRow ? '행 삭제' : '열 삭제';
 	const remove = iconTool(deletion, deletion, '삭제', () => {
 		editTable(deletion);
 		scheduleOverlay();
 	});
-	remove.disabled = !targetRect || !(entireRow || entireCol);
+	remove.disabled = !(entireTable || entireRow || entireCol);
 	pop.append(remove);
 	overlay.append(pop);
 	// 선택 영역 옆에 표시하고 오른쪽 여백이 부족하면 아래에 배치한다.

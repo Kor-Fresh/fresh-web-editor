@@ -463,6 +463,30 @@ body.expanded main {
 	top: -10px;
 	height: 10px;
 }
+.table-rail.corner {
+	top: -12px;
+	left: -12px;
+	width: 12px;
+	height: 12px;
+	background: linear-gradient(135deg, white 50%, #81958a 50%);
+}
+.table-rail.corner[aria-pressed='true'] {
+	background: linear-gradient(135deg, white 50%, #198746 50%);
+}
+.table-resize-guide {
+	position: absolute;
+	z-index: 3;
+	background: #198746;
+	pointer-events: none;
+}
+.cell-format-workspace {
+	position: fixed;
+	left: -10000px;
+	top: 0;
+	width: 1px;
+	height: 1px;
+	border: 0;
+}
 .table-rail.active,
 .table-rail:hover {
 	background: #a8eac0;
