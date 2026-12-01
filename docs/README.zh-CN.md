@@ -32,6 +32,49 @@ Fresh Web Editor 是一款采用韩语界面的富文本编辑器，可用于 Re
 npm install fresh-web-editor
 ```
 
+## 在普通 HTML 中使用（无需 npm）
+
+在仓库根目录运行一次 `node scripts/build.mjs`，生成 `dist/document.js`。将该文件和 `core.js` 按以下结构复制到网站中。如果已有同一版本的构建文件，可以直接复制。
+
+```text
+index.html
+fresh-web-editor/
+  core.js
+  dist/document.js
+```
+
+将以下代码保存为 `index.html`，通过本地或已部署的 Web 服务器访问。编辑文档后，点击**查看 HTML** 即可查看当前内容的 HTML。
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresh Web Editor</title>
+</head>
+<body>
+  <div id="editor" style="height: 600px"></div>
+  <button type="button" id="show-html">查看 HTML</button>
+  <pre id="output"></pre>
+
+  <script type="module">
+    import { mountEditor } from './fresh-web-editor/core.js';
+
+    const editor = mountEditor(document.querySelector('#editor'), {
+      value: '<p>请编辑这篇文档。</p>'
+    });
+
+    document.querySelector('#show-html').addEventListener('click', () => {
+      document.querySelector('#output').textContent = editor.getHTML();
+    });
+  </script>
+</body>
+</html>
+```
+
+如需直接从本地文件打开独立版编辑器，请将仓库原有的 `index.html`、`editor.js` 和 `editor.css` 放在同一目录中，然后用浏览器打开该 `index.html`。
+
 ## 在 React 中使用
 
 将以下组件保存为 `src/DocumentForm.jsx`。每次编辑后，`onChange` 都会收到当前 HTML。点击保存按钮时，组件将此值复制到 `savedHtml`。[React 示例源码](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/react/DocumentForm.jsx)

@@ -32,6 +32,49 @@ The components support React 18 or 19 and Vue 3.3 or later in the 3.x series.
 npm install fresh-web-editor
 ```
 
+## Use in plain HTML without npm
+
+From the repository root, run `node scripts/build.mjs` once to generate `dist/document.js`. Copy that file and `core.js` into your website as shown below. If you already have the built files from the same version, you can copy them directly.
+
+```text
+index.html
+fresh-web-editor/
+  core.js
+  dist/document.js
+```
+
+Save the example as `index.html` and open it through a local or hosted HTTP server. Select **Show HTML** after editing to read the current document.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresh Web Editor</title>
+</head>
+<body>
+  <div id="editor" style="height: 600px"></div>
+  <button type="button" id="show-html">Show HTML</button>
+  <pre id="output"></pre>
+
+  <script type="module">
+    import { mountEditor } from './fresh-web-editor/core.js';
+
+    const editor = mountEditor(document.querySelector('#editor'), {
+      value: '<p>Edit this document.</p>'
+    });
+
+    document.querySelector('#show-html').addEventListener('click', () => {
+      document.querySelector('#output').textContent = editor.getHTML();
+    });
+  </script>
+</body>
+</html>
+```
+
+For a standalone editor that opens directly from disk, keep the repository’s original `index.html`, `editor.js`, and `editor.css` together and open that `index.html` in your browser.
+
 ## React integration
 
 Save the following component as `src/DocumentForm.jsx`. The editor passes the current HTML to `onChange` after each edit. The Save button copies that value into `savedHtml`. [React example source](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/react/DocumentForm.jsx)

@@ -32,6 +32,49 @@
 npm install fresh-web-editor
 ```
 
+## npm 설치 없이 일반 HTML에서 사용하기
+
+저장소 루트에서 `node scripts/build.mjs`를 한 번 실행하면 `dist/document.js`가 생성됩니다. 이 파일과 `core.js`를 아래 구조로 웹사이트에 복사하세요. 같은 버전의 빌드 파일이 이미 있다면 바로 복사하면 됩니다.
+
+```text
+index.html
+fresh-web-editor/
+  core.js
+  dist/document.js
+```
+
+아래 코드를 `index.html`로 저장하고 로컬 또는 배포한 웹 서버의 주소로 여세요. 내용을 편집한 뒤 **HTML 확인**을 누르면 현재 문서의 HTML을 볼 수 있습니다.
+
+```html
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresh Web Editor</title>
+</head>
+<body>
+  <div id="editor" style="height: 600px"></div>
+  <button type="button" id="show-html">HTML 확인</button>
+  <pre id="output"></pre>
+
+  <script type="module">
+    import { mountEditor } from './fresh-web-editor/core.js';
+
+    const editor = mountEditor(document.querySelector('#editor'), {
+      value: '<p>문서를 편집해 보세요.</p>'
+    });
+
+    document.querySelector('#show-html').addEventListener('click', () => {
+      document.querySelector('#output').textContent = editor.getHTML();
+    });
+  </script>
+</body>
+</html>
+```
+
+독립형 편집기는 저장소 원본의 `index.html`, `editor.js`, `editor.css`를 같은 폴더에 두고 `index.html`을 더블클릭하면 서버 없이 열 수 있습니다.
+
 ## React 프로젝트
 
 아래 코드를 앱의 `src/DocumentForm.jsx`에 저장합니다. `onChange`는 편집할 때마다 현재 HTML을 전달하고, **저장하기** 버튼은 클릭한 시점의 값을 `savedHtml`에 보관합니다. [React 예제 파일](https://github.com/Kor-Fresh/fresh-web-editor/blob/main/examples/react/DocumentForm.jsx)
